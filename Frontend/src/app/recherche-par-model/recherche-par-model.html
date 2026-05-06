@@ -1,0 +1,46 @@
+<div class="container">
+  <div class="col-sm-4 col-md-4 col-lg-4 mb-4">
+    <label>Model</label>
+    <select class="form-control form-control-lg" id="idMod" name="idMod" [(ngModel)]="IdModel" (change)="onChange()">
+      <option *ngFor="let sat of Models" [value]="sat.idMod">{{ sat.nomMod }}</option>
+    </select>
+  </div>
+
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Nom</th>
+            <th>Description</th>
+            <th>Model</th>
+            <th>Prix</th>
+            <th>Date Création</th>
+            <th *ngIf="auth.isAdmin()">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let Watch of watches; trackBy: trackById">
+            <td>{{ Watch.idwatch }}</td>
+            <td>{{ Watch.nomWatch }}</td>
+            <td>{{ Watch.desWatch }}</td>
+            <td>{{ Watch.model?.nomMod || 'Non défini' }}</td>
+            <td>{{ Watch.prixWatch }} DT</td>
+            <td>{{ Watch.dateCreation | date: 'dd/MM/yyyy' }}</td>
+
+            <td *ngIf="auth.isAdmin()">
+              <button class="btn btn-danger me-2" (click)="supprimerWatch(Watch)">Supprimer</button>
+              <a class="btn btn-success" [routerLink]="['/updateWatch', Watch.idwatch]">Modifier</a>
+            </td>
+          </tr>
+
+          <tr *ngIf="watches.length === 0">
+            <td colspan="8" class="text-center text-danger">Aucun Watch trouvé !</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

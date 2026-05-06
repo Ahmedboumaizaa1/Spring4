@@ -1,0 +1,131 @@
+<div class="container mt-4">
+  <h2>Modifier un Watch :</h2>
+
+  <form *ngIf="myForm" [formGroup]="myForm" (ngSubmit)="updateWatch()">
+
+    <!-- Nom -->
+    <div class="mb-3">
+      <label>Nom Watch</label>
+      <input type="text" class="form-control" formControlName="nomWatch"
+        [ngClass]="{'is-invalid': myForm.get('nomWatch')?.invalid && myForm.get('nomWatch')?.touched}">
+      <div class="invalid-feedback">
+        <span *ngIf="myForm.get('nomWatch')?.errors?.['required']">⚠️ Le nom est obligatoire.</span>
+        <span *ngIf="myForm.get('nomWatch')?.errors?.['minlength']">⚠️ Minimum 6 caractères.</span>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="mb-3">
+      <label>Email Watch</label>
+      <input type="email" class="form-control" formControlName="emailwatch"
+        [ngClass]="{'is-invalid': myForm.get('emailwatch')?.invalid && myForm.get('emailwatch')?.touched}">
+      <div class="invalid-feedback">
+        <span *ngIf="myForm.get('emailwatch')?.errors?.['required']">⚠️ L'email est obligatoire.</span>
+        <span *ngIf="myForm.get('emailwatch')?.errors?.['email']">⚠️ Format d'email invalide.</span>
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div class="mb-3">
+      <label>Description</label>
+      <textarea class="form-control" formControlName="desWatch"
+        [ngClass]="{'is-invalid': myForm.get('desWatch')?.invalid && myForm.get('desWatch')?.touched}">
+      </textarea>
+      <div class="invalid-feedback">
+        <span *ngIf="myForm.get('desWatch')?.errors?.['required']">⚠️ La description est obligatoire.</span>
+      </div>
+    </div>
+
+    <!-- Model -->
+    <div class="mb-3">
+      <label>Model</label>
+      <select class="form-control" formControlName="Model"
+        [ngClass]="{'is-invalid': myForm.get('Model')?.invalid && myForm.get('Model')?.touched}">
+        <option value="">-- Sélectionner --</option>
+        <option *ngFor="let s of Models" [value]="s.idMod">{{ s.nomMod }}</option>
+      </select>
+      <div class="invalid-feedback">
+        <span *ngIf="myForm.get('Model')?.errors?.['required']">⚠️ Veuillez sélectionner un Model.</span>
+      </div>
+    </div>
+
+    <!-- Prix -->
+    <div class="mb-3">
+      <label>Prix Watch</label>
+      <input type="number" class="form-control" formControlName="prixWatch"
+        [ngClass]="{'is-invalid': myForm.get('prixWatch')?.invalid && myForm.get('prixWatch')?.touched}">
+      <div class="invalid-feedback">
+        <span *ngIf="myForm.get('prixWatch')?.errors?.['required']">⚠️ Le prix est obligatoire.</span>
+        <span *ngIf="myForm.get('prixWatch')?.errors?.['min']">⚠️ Le prix doit être ≥ 0.</span>
+      </div>
+    </div>
+
+    <!-- Date -->
+    <div class="mb-3">
+      <label>Date création</label>
+      <input type="date" class="form-control" formControlName="dateCreation"
+        [ngClass]="{'is-invalid': myForm.get('dateCreation')?.invalid && myForm.get('dateCreation')?.touched}">
+      <div class="invalid-feedback">
+        <span *ngIf="myForm.get('dateCreation')?.errors?.['required']">⚠️ La date est obligatoire.</span>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-success" [disabled]="myForm.invalid">Modifier</button>
+
+  </form>
+
+  <!-- ===== IMAGE SECTION - COMPLETELY OUTSIDE THE FORM ===== -->
+  <div class="card shadow mt-4 mb-4">
+    <div class="card-body">
+      <h5>Gestion des Images</h5>
+
+      <!-- Image upload -->
+      <div class="mb-3">
+        <label class="mb-2">Choisir une image :</label>
+        <input type="file" (change)="onImageUpload($event)" class="form-control" accept="image/*">
+      </div>
+
+      <!-- Image preview -->
+      <div class="mb-3" *ngIf="myImage">
+        <img [src]="myImage" class="img-thumbnail" style="width: 300px; height: 200px; object-fit: cover;">
+      </div>
+
+      <!-- Bouton ajouter image -->
+      <div class="mb-3">
+        <button (click)="onAddImageWatch()" class="btn btn-success">Ajouter Image</button>
+      </div>
+
+      <!-- Tableau des images -->
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Images</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        @for(img of currentWatch.images; track img.idImage) {
+        <tbody>
+          <tr>
+            <td>
+              <img class="card-img-top img-responsive"
+                [src]="img.imageStr || ('data:' + img.type + ';base64,' + img.image)"
+                style="height: 50px; width: 100px;">
+            </td>
+            <td style="width:20%">
+              <a class="btn btn-danger" (click)="supprimerImage(img)">Supprimer</a>
+            </td>
+          </tr>
+        </tbody>
+        }
+        @empty {
+        <tbody>
+          <tr>
+            <td colspan="2" class="text-center text-muted">Aucune image.</td>
+          </tr>
+        </tbody>
+        }
+      </table>
+    </div>
+  </div>
+
+</div>

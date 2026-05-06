@@ -1,0 +1,96 @@
+<div class="container mt-4">
+  <h2>Ajouter un Nouveau Watch :</h2>
+
+  <form #myForm="ngForm" (ngSubmit)="addWatch(myForm)">
+
+    <div class="form-group">
+      <label>Nom Watch :</label>
+      <input type="text" class="form-control"
+        name="nomWatch" [(ngModel)]="newWatch.nomWatch"
+        required minlength="6"
+        #nomWatch="ngModel"
+        [ngClass]="{'is-invalid': nomWatch.invalid && nomWatch.touched}">
+      <div class="invalid-feedback">
+        <span *ngIf="nomWatch.errors?.['required']">⚠️ Le nom est obligatoire.</span>
+        <span *ngIf="nomWatch.errors?.['minlength']">⚠️ Minimum 6 caractères.</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Email Watch :</label>
+      <input type="email" class="form-control"
+        name="emailwatch" [(ngModel)]="newWatch.emailwatch"
+        required email
+        #emailwatch="ngModel"
+        [ngClass]="{'is-invalid': emailwatch.invalid && emailwatch.touched}">
+      <div class="invalid-feedback">
+        <span *ngIf="emailwatch.errors?.['required']">⚠️ L'email est obligatoire.</span>
+        <span *ngIf="emailwatch.errors?.['email']">⚠️ Format d'email invalide.</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Description :</label>
+      <textarea class="form-control"
+        name="desWatch" [(ngModel)]="newWatch.desWatch"
+        required
+        #desWatch="ngModel"
+        [ngClass]="{'is-invalid': desWatch.invalid && desWatch.touched}">
+      </textarea>
+      <div class="invalid-feedback">
+        <span *ngIf="desWatch.errors?.['required']">⚠️ La description est obligatoire.</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Image :</label>
+      <input type="file" (change)="onImageUpload($event)" name="logo" class="form-control" accept="image/*">
+    </div>
+    <div class="form-group" *ngIf="imagePath">
+      <img [src]="imagePath" class="img-fluid img-thumbnail mt-2" style="width: 500px; height: 300px;">
+    </div>
+
+    <div class="form-group">
+      <label>Model :</label>
+      <select class="form-control"
+        name="model" [(ngModel)]="newWatch.model"
+        required
+        #ModelRef="ngModel"
+        [ngClass]="{'is-invalid': ModelRef.invalid && ModelRef.touched}">
+        <option [ngValue]="null">-- Sélectionner --</option>
+        <option *ngFor="let s of Models" [ngValue]="s">{{ s.nomMod }}</option>
+      </select>
+      <div class="invalid-feedback">
+        <span *ngIf="ModelRef.errors?.['required']">⚠️ Le Model est obligatoire.</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Prix Watch :</label>
+      <input type="number" class="form-control"
+        name="prixWatch" [(ngModel)]="newWatch.prixWatch"
+        required min="0"
+        #prixWatch="ngModel"
+        [ngClass]="{'is-invalid': prixWatch.invalid && prixWatch.touched}">
+      <div class="invalid-feedback">
+        <span *ngIf="prixWatch.errors?.['required']">⚠️ Le prix est obligatoire.</span>
+        <span *ngIf="prixWatch.errors?.['min']">⚠️ Le prix doit être positif.</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Date création :</label>
+      <input type="date" class="form-control"
+        name="dateCreation" [(ngModel)]="newWatch.dateCreation"
+        required min="2020-01-01" max="2026-12-31"
+        #dateCreation="ngModel"
+        [ngClass]="{'is-invalid': dateCreation.invalid && dateCreation.touched}">
+      <div class="invalid-feedback">
+        <span *ngIf="dateCreation.errors?.['required']">⚠️ La date est obligatoire.</span>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-success mt-3" [disabled]="myForm.invalid">Ajouter</button>
+
+  </form>
+</div>

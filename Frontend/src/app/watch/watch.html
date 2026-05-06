@@ -1,0 +1,63 @@
+<div class="container">
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Description</th>
+            <th>Image</th>
+            <th>Model</th>
+            <th>Prix</th>
+            <th>Date Création</th>
+            <th colspan="2">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (Watch of watches; track Watch.idwatch) {
+          <tr>
+            <td>{{ Watch.idwatch }}</td>
+            <td>{{ Watch.nomWatch }}</td>
+            <td>{{ Watch.emailwatch }}</td>
+            <td>{{ Watch.desWatch }}</td>
+            <td>
+              <!-- ✅ Première image de la liste -->
+              <img *ngIf="Watch.imageStr"
+                src="{{Watch.imageStr}}"
+                class="card-img-top img-responsive"
+                style="height: 50px; width: 100px;">
+              <span *ngIf="!Watch.imageStr" class="text-muted">Aucune</span>
+            </td>
+            <!-- ✅ ?. pour éviter crash si Model null -->
+            <td>{{ Watch.model?.nomMod || 'Non défini' }}</td>
+            <td>{{ Watch.prixWatch }} DT</td>
+            <td>{{ Watch.dateCreation | date:'dd/MM/yyyy' }}</td>
+            <td>
+              @if(auth.isAdmin()){
+              <a class="btn btn-success btn-sm"
+                [routerLink]="['/updateWatch', Watch.idwatch]">Modifier</a>
+              }
+            </td>
+            <td>
+              @if(auth.isAdmin()){
+              <a class="btn btn-danger btn-sm"
+                (click)="supprimerWatch(Watch)">Supprimer</a>
+              }
+            </td>
+          </tr>
+          }
+
+          @empty {
+          <tr>
+            <td colspan="9" class="text-center text-muted">Aucun Watch trouvé !</td>
+          </tr>
+          }
+        </tbody>
+
+      </table>
+    </div>
+  </div>
+</div>

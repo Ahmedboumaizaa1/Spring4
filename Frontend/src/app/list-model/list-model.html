@@ -1,0 +1,29 @@
+<div class="container">
+  <div class="card shadow mb-4">
+    <div class="card-body">
+
+      <app-update-model [Model]="updatedMod" (ModelUpdated)="updatedModel($event)" [ajout]="ajout">
+      </app-update-model>
+
+      <table class="table table-striped mt-3">
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Nom Model</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let dep of models; trackBy: trackById">
+            <td>{{ dep.idMod }}</td>
+            <td>{{ dep.nomMod }}</td>
+            <td>
+              <button class="btn btn-success" (click)="updateMod(dep)">Éditer</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+</div>

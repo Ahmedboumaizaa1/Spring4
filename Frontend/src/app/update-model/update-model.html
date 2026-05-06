@@ -1,0 +1,17 @@
+<form>
+  <div [hidden]="ajout">
+    <label>ID Model</label>
+    <input type="text" [readOnly]="true" [(ngModel)]="Model.idMod" name="idMod" class="form-control w-25">
+  </div>
+
+  <div class="mt-2">
+    <label>Nom Model</label>
+    <input type="text" [(ngModel)]="Model.nomMod" name="nomMod" class="form-control"
+      placeholder="Entrez un nom de Model...">
+  </div>
+
+  <div class="mt-2">
+    <button type="button" [disabled]="!Model.nomMod" class="btn btn-success"
+      (click)="saveModel()">{{ ajout ? "Ajouter" : "Editer" }}</button>
+  </div>
+</form>
